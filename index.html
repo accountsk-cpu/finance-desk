@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Finance Desk – ECS / SwitchON</title>
-<meta name="description" content="Finance Document Desk for ECS / SwitchON Foundation staff">
-<meta name="theme-color" content="#cc5c14">
+<title>Finance Desk – Environment Conservation Society / SwitchON Foundation</title>
+<meta name="description" content="Finance Desk for Environment Conservation Society / SwitchON Foundation staff">
+<meta name="theme-color" content="#F76707">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Finance Desk">
@@ -14,6 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="logo-splash.webp">
 <style>
   html,body{margin:0;height:100%;background:#fbf3ea;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b211a;overflow:hidden}
   #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fbf3ea}
@@ -31,16 +32,48 @@
   .help{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:none;align-items:center;gap:10px;background:#2b211a;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:.88rem;max-width:calc(100% - 24px)}
   .help.on{display:flex}.help a{color:#ffc79c;font-weight:700;white-space:nowrap}.help button{background:none;border:0;color:#bbb;font-size:1.1rem;cursor:pointer}
   [hidden]{display:none!important}
+  /* opening screen (new logo) */
+  .cover.sp{gap:0;background:radial-gradient(120% 90% at 50% 35%,#FFF6EC 0%,#FDE7D2 45%,#F6D1B0 100%);transition:opacity .5s ease}
+  .sp .fs-hero{position:relative;display:grid;place-items:center}
+  .sp .fs-card{position:relative;width:min(46vw,220px);aspect-ratio:1;border-radius:16%;overflow:hidden;box-shadow:0 18px 50px rgba(120,60,10,.28);animation:fsIn .9s cubic-bezier(.2,1.35,.4,1) both}
+  .sp .fs-card img{width:100%;height:100%;display:block;filter:none}
+  .sp .fs-shine{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:fsShine 1.1s .75s ease-in-out both}
+  .sp .fs-glow{position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(circle,rgba(247,103,7,.35),transparent 65%);animation:fsGlow 2.4s ease-in-out infinite}
+  .sp .fs-ring{position:absolute;inset:-15%;border-radius:50%;border:3px dashed rgba(247,103,7,.45);animation:fsSpin 9s linear infinite,fsFade .6s .3s both}
+  .sp .fs-hi{margin-top:44px;font-size:14px;font-weight:600;color:#8A6A52;letter-spacing:.02em;animation:fsUp .6s .45s both}
+  .sp .fs-name{margin-top:2px;font-size:27px;font-weight:800;line-height:1.15;color:#13244F;letter-spacing:-.01em;animation:fsUp .6s .55s both}
+  .sp .fs-org{margin-top:4px;font-size:13.5px;font-weight:600;line-height:1.45;color:#B4530A;text-align:center;animation:fsUp .6s .7s both}
+  .sp .fs-br{display:none}
+  @media (max-width:480px){.sp .fs-sep{display:none}.sp .fs-br{display:inline}}
+  .sp .fs-dots{display:flex;gap:7px;margin-top:18px;animation:fsFade .4s .9s both}
+  .sp .fs-dots b{width:8px;height:8px;border-radius:50%;background:#F76707;animation:fsDot 1s ease-in-out infinite}
+  .sp .fs-dots b:nth-child(2){animation-delay:.15s;background:#13244F}.sp .fs-dots b:nth-child(3){animation-delay:.3s;background:#2F9E44}
+  .sp .fs-msg{margin-top:10px;font-size:12.5px;color:#8A6A52;animation:fsFade .4s 1s both}
+  .sp .fs-by{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));font-size:12.5px;font-weight:600;color:#7A5A44;animation:fsUp .7s 1s both}
+  .sp .fs-by span{color:#E8590C;display:inline-block;animation:fsBeat 1.2s 1.6s ease-in-out infinite}
+  @keyframes fsIn{0%{opacity:0;transform:scale(.55) rotate(-8deg)}100%{opacity:1;transform:none}}
+  @keyframes fsShine{to{transform:translateX(120%)}}
+  @keyframes fsGlow{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+  @keyframes fsSpin{to{transform:rotate(360deg)}}
+  @keyframes fsFade{from{opacity:0}to{opacity:1}}
+  @keyframes fsUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes fsDot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+  @keyframes fsBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  @media (prefers-color-scheme:dark){.cover.sp{background:radial-gradient(120% 90% at 50% 35%,#2A2118 0%,#1B1511 100%)}.sp .fs-name{color:#fff}.sp .fs-hi,.sp .fs-by,.sp .fs-msg{color:#D9C2AE}}
+  @media (prefers-reduced-motion:reduce){.sp,.sp *{animation:none!important}}
 </style>
 </head>
 <body>
 <iframe id="app" title="Finance Desk" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
-<div class="cover" id="splash" role="status" aria-live="polite">
-  <img src="icon-192.png" alt="ECS / SwitchON Foundation">
-  <h1>Finance Desk</h1>
-  <div class="bar" aria-hidden="true"><i></i></div>
-  <p id="splashMsg">Opening…</p>
+<div class="cover sp" id="splash" role="status" aria-live="polite">
+  <div class="fs-hero"><div class="fs-glow"></div><div class="fs-ring"></div><div class="fs-card"><img src="logo-splash.webp" alt="Finance Desk"><i class="fs-shine"></i></div></div>
+  <div class="fs-hi">Welcome to</div>
+  <div class="fs-name">Finance Desk</div>
+  <div class="fs-org">Environment Conservation Society<span class="fs-sep"> / </span><br class="fs-br">SwitchON Foundation</div>
+  <div class="fs-dots" aria-hidden="true"><b></b><b></b><b></b></div>
+  <p id="splashMsg" class="fs-msg">Opening…</p>
+  <div class="fs-by">Made with <span>♥</span> by the Finance &amp; Accounts team · Kolkata</div>
 </div>
 
 <div class="cover gone" id="offline" hidden>
@@ -62,10 +95,11 @@
   var frame = document.getElementById('app'), splash = document.getElementById('splash'), off = document.getElementById('offline'), help = document.getElementById('help');
   var ready = false, helpTimer = null;
   document.getElementById('direct').href = APP;
-  function hideSplash() { splash.classList.add('gone'); }
+  var t0 = Date.now();
+  function hideSplash() { var wait = Math.max(0, 2000 - (Date.now() - t0)); setTimeout(function () { splash.classList.add('gone'); }, wait); }
   function load() {
     if (!navigator.onLine) { showOffline(); return; }
-    off.hidden = true; off.classList.add('gone'); splash.classList.remove('gone');
+    off.hidden = true; off.classList.add('gone'); splash.classList.remove('gone'); t0 = Date.now();
     ready = false; help.classList.remove('on');
     frame.src = APP + (APP.indexOf('?') < 0 ? '?' : '&') + 'shell=1';
     clearTimeout(helpTimer);

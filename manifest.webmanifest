@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "Finance Desk – ECS / SwitchON",
+  "name": "Finance Desk – Environment Conservation Society / SwitchON Foundation",
   "short_name": "Finance Desk",
-  "description": "Documents, formats, work files and payroll for ECS / SwitchON Foundation staff.",
+  "description": "Documents, formats, work files and payroll for Environment Conservation Society / SwitchON Foundation staff.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#cc5c14",
-  "background_color": "#fbf3ea",
+  "theme_color": "#F76707",
+  "background_color": "#FDE7D2",
   "lang": "en-IN",
   "categories": ["business", "finance", "productivity"],
   "icons": [
